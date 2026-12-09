@@ -14,6 +14,7 @@ from lemmata.config import (
     COLOR_HEATMAP,
     COLOR_PALETTE,
     COLOR_PRIMARY,
+    CONCEPT_DOI,
     DEFAULT_POS_TAGS,
     ENCODING_FALLBACK_CHAIN,
     LDA_LEARNING_METHOD,
@@ -33,6 +34,7 @@ from lemmata.config import (
     RANDOM_SEED,
     SUPPORTED_LANGUAGES,
     VECTORIZER_TYPE,
+    VERSION_DOIS,
     WORDS_PER_TOPIC_DEFAULT,
     WORDS_PER_TOPIC_MAX,
     WORDS_PER_TOPIC_MIN,
@@ -44,7 +46,7 @@ class TestConstants:
 
     def test_app_version_is_string(self):
         assert isinstance(APP_VERSION, str)
-        assert APP_VERSION == "0.3.0"
+        assert APP_VERSION == "0.3.1"
 
     def test_supported_languages(self):
         assert isinstance(SUPPORTED_LANGUAGES, dict)
@@ -172,3 +174,145 @@ class TestPruningDefaults:
 
         assert not hasattr(config, "DF_THRESHOLDS")
         assert not hasattr(config, "get_df_auto")
+
+
+class TestCitation:
+    """Concept DOI for all versions, version DOIs only where issued (P069)."""
+
+    def test_concept_doi(self):
+        assert CONCEPT_DOI == "10.5281/zenodo.19391729"
+
+    def test_version_doi_of_0_3_0(self):
+        # Zenodo record of v0.3.0, published 2026-11-22.
+        assert VERSION_DOIS["0.3.0"] == {
+            "doi": "10.5281/zenodo.24442948",
+            "year": 2026,
+        }
+
+    def test_no_version_uses_the_concept_doi(self):
+        assert CONCEPT_DOI not in [v["doi"] for v in VERSION_DOIS.values()]
+
+    def test_app_takes_dois_from_config(self):
+        # A DOI written into app.py would outlive the version it belongs to.
+        from pathlib import Path
+
+        import lemmata
+
+        app_py = Path(lemmata.__file__).parent / "app.py"
+        assert "zenodo." not in app_py.read_text(encoding="utf-8")
+
+
+# "How to cite" texts (P069). The general citation never carries a version
+# number; a version citation carries that version's own DOI and year.
+_BIB_AUTHORS_TITLE = (
+    "  author={Koran, O{\\u{g}}uz and Y{\\\"u}cesan, "
+    "Bar{\\i}{\\c{s}} and Cang{\\i}r, Hakan},\n"
+    "  title={Lemmata: A Multilingual LDA Topic Modeling Platform for "
+    "Digital Humanities},\n"
+)
+ALL_VERSIONS_APA = (
+    "Koran, O., Yücesan, B., & Cangır, H. (2026). Lemmata: A Multilingual "
+    "LDA Topic Modeling Platform for Digital Humanities [Computer software]. "
+    "https://doi.org/10.5281/zenodo.19391729"
+)
+ALL_VERSIONS_BIBTEX = (
+    "@software{koran_lemmata_2026,\n"
+    f"{_BIB_AUTHORS_TITLE}"
+    "  year={2026},\n"
+    "  doi={10.5281/zenodo.19391729},\n"
+    "  url={https://lda.lemmata.app}\n"
+    "}"
+)
+V030_APA = (
+    "Koran, O., Yücesan, B., & Cangır, H. (2026). Lemmata: A Multilingual "
+    "LDA Topic Modeling Platform for Digital Humanities (Version 0.3.0) "
+    "[Computer software]. https://doi.org/10.5281/zenodo.24442948"
+)
+V030_BIBTEX = (
+    "@software{koran_lemmata_2026_v030,\n"
+    f"{_BIB_AUTHORS_TITLE}"
+    "  version={0.3.0},\n"
+    "  year={2026},\n"
+    "  doi={10.5281/zenodo.24442948},\n"
+    "  url={https://lda.lemmata.app}\n"
+    "}"
+)
+
+
+def _render_how_to_cite(monkeypatch, version: str) -> tuple[list[str], list[str]]:
+    """Run the app with APP_VERSION = *version*; return the citation code
+    blocks and the "no version DOI" captions of the sidebar."""
+    import sys
+    from pathlib import Path
+
+    from streamlit.testing.v1 import AppTest
+
+    import lemmata
+    from lemmata import config
+
+    # AppTest replaces sys.modules["__main__"]; register the current value so
+    # that monkeypatch restores it and later tests are not affected.
+    monkeypatch.setitem(sys.modules, "__main__", sys.modules["__main__"])
+    monkeypatch.setattr(config, "APP_VERSION", version)
+    app_py = Path(lemmata.__file__).parent / "app.py"
+    at = AppTest.from_file(str(app_py), default_timeout=60)
+    at.run()
+    assert not at.exception
+    codes = [c.value for c in at.sidebar.code if "Lemmata: A Multilingual" in c.value]
+    captions = [c.value for c in at.sidebar.caption if "no version DOI" in c.value]
+    return codes, captions
+
+
+class TestHowToCite:
+    """Citations given by the app for a listed and an unlisted version."""
+
+    def test_listed_version_texts(self):
+        from lemmata.app import citation_texts
+
+        assert citation_texts("0.3.0") == [
+            ("**All versions** (the DOI resolves to the latest)",
+             ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX),
+            ("**Version 0.3.0**", V030_APA, V030_BIBTEX),
+        ]
+
+    def test_unlisted_version_texts(self):
+        # 0.3.1 has no version DOI yet; none may be invented or borrowed.
+        # When its DOI is added to VERSION_DOIS, use the next unreleased
+        # version here.
+        from lemmata.app import citation_texts
+
+        assert citation_texts("0.3.1") == [
+            ("**All versions** (the DOI resolves to the latest)",
+             ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX),
+        ]
+
+    def test_version_year_comes_from_the_mapping(self):
+        from lemmata.app import citation_texts
+
+        mapping = {"0.4.0": {"doi": "10.0000/placeholder", "year": 2027}}
+        general, version = citation_texts("0.4.0", version_dois=mapping)
+        assert general[1:] == (ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX)
+        assert version[1].startswith(
+            "Koran, O., Yücesan, B., & Cangır, H. (2027). "
+        )
+        assert version[1].endswith(
+            "(Version 0.4.0) [Computer software]. "
+            "https://doi.org/10.0000/placeholder"
+        )
+        assert version[2].startswith("@software{koran_lemmata_2027_v040,\n")
+        assert "  year={2027},\n  doi={10.0000/placeholder},\n" in version[2]
+
+    def test_app_shows_listed_version(self, monkeypatch):
+        codes, captions = _render_how_to_cite(monkeypatch, "0.3.0")
+        assert codes == [
+            ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX, V030_APA, V030_BIBTEX,
+        ]
+        assert captions == []
+
+    def test_app_shows_unlisted_version(self, monkeypatch):
+        codes, captions = _render_how_to_cite(monkeypatch, "0.3.1")
+        assert codes == [ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX]
+        assert captions == [
+            "Lemmata 0.3.1 has no version DOI listed here yet. "
+            "The DOI above covers all versions."
+        ]

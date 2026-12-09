@@ -8,9 +8,23 @@ from __future__ import annotations
 
 # ── Application ────────────────────────────────────────────────────────────────
 
-APP_VERSION: str = "0.3.0"
+APP_VERSION: str = "0.3.1"
 APP_TITLE: str = "Lemmata — Multilingual Topic Modeling"
 APP_PAGE_ICON: str = "📊"
+
+# ── Citation ──────────────────────────────────────────────────────────────────
+# Zenodo's concept DOI covers all versions and resolves to the latest
+# (authors' decision, 20 Nov 2026, P055).
+CONCEPT_DOI: str = "10.5281/zenodo.19391729"
+# Version DOIs and the year of each release. Lemmata's releases are archived
+# by Zenodo's GitHub integration (P064), so a release has its version DOI
+# only once Zenodo has archived it. "How to cite" gives a version citation
+# only for APP_VERSION listed here, so a new version never shows an earlier
+# version's DOI; add each version in a separate commit once its DOI exists,
+# with the year of its Zenodo record (authors' decision, 9 Dec 2026, P069).
+VERSION_DOIS: dict[str, dict[str, str | int]] = {
+    "0.3.0": {"doi": "10.5281/zenodo.24442948", "year": 2026},  # 2026-11-22
+}
 
 # ── Supported Languages ───────────────────────────────────────────────────────
 # Maps ISO 639-1 code → spaCy small-model name.

@@ -29,10 +29,15 @@ abstract: >-
   Lemmata is a browser-based, multilingual LDA topic modeling platform
   designed for humanities researchers with no programming expertise.
   It supports Italian, English, German, French, and Spanish through
-  spaCy NLP pipelines. Topics are inferred by Gibbs sampling with
-  MALLET's main default settings or by variational Bayes, Lemmata's
-  only method before v0.3.0. The same data, settings, seed (default 42),
-  package versions and processor type give the same results. The code
+  spaCy NLP pipelines. Topics are inferred by Gibbs sampling (tomotopy),
+  starting from MALLET 2.0.8's default priors (alpha sum 5, beta 0.01)
+  and 1,000 iterations and, unlike MALLET's default, re-estimating the
+  document-topic prior every 10 iterations after the first 200 (beta
+  stays fixed), or by variational Bayes, Lemmata's only method before
+  v0.3.0. The seed (default 42) is fixed; the test suite checks that
+  repeated runs on one machine give the same document-topic matrix, and
+  results can differ on another processor type or with other package
+  versions, which an environment report records. The code
   was written by an LLM coding assistant (Claude Code) from
   natural-language prompts, and the platform serves as both a practical
   research tool and a methodological case study for AI-assisted
@@ -45,5 +50,8 @@ keywords:
   - computational literary studies
   - LLM-assisted development
 license: MIT
-version: 0.3.0
-date-released: "2026-11-22"
+# No `version` key (P069): GitHub's "Cite this repository" puts `version` and
+# `doi` into one citation, and `doi` above is the concept DOI of all versions.
+# A version's own citation, with its version DOI, is given in README.md and
+# the app's "How to cite" once Zenodo has archived that release.
+# date-released: "YYYY-MM-DD"  # P069: set to the release date before tagging v0.3.1

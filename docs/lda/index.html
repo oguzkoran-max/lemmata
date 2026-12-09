@@ -230,7 +230,7 @@ footer a{color:var(--mint);text-decoration:none}
 </style>
 <link rel="stylesheet" href="/lda/assets/intro.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lemmata (LDA Topic Modeling)","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","url":"https://lda.lemmata.app/","description":"A multilingual, browser-based LDA topic modeling platform for the humanities.","license":"https://opensource.org/licenses/MIT","inLanguage":["en","it","fr","de","es"],"author":[{"@type":"Person","name":"Oğuz Koran","@id":"https://orcid.org/0000-0001-7954-9597","sameAs":"https://orcid.org/0000-0001-7954-9597"},{"@type":"Person","name":"Barış Yücesan","@id":"https://orcid.org/0000-0002-1776-9815","sameAs":"https://orcid.org/0000-0002-1776-9815"},{"@type":"Person","name":"Hakan Cangır","@id":"https://orcid.org/0000-0003-2589-2466","sameAs":"https://orcid.org/0000-0003-2589-2466"}],"isPartOf":{"@type":"WebSite","name":"Lemmata","url":"https://lemmata.app/"},"sameAs":["https://doi.org/10.5281/zenodo.19391729"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://lemmata.app/lda/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lemmata (LDA Topic Modeling)","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","url":"https://lda.lemmata.app/","description":"A multilingual, browser-based LDA topic modeling platform for the humanities.","license":"https://opensource.org/licenses/MIT","softwareVersion":"0.3.1","inLanguage":["en","it","fr","de","es"],"author":[{"@type":"Person","name":"Oğuz Koran","@id":"https://orcid.org/0000-0001-7954-9597","sameAs":"https://orcid.org/0000-0001-7954-9597"},{"@type":"Person","name":"Barış Yücesan","@id":"https://orcid.org/0000-0002-1776-9815","sameAs":"https://orcid.org/0000-0002-1776-9815"},{"@type":"Person","name":"Hakan Cangır","@id":"https://orcid.org/0000-0003-2589-2466","sameAs":"https://orcid.org/0000-0003-2589-2466"}],"isPartOf":{"@type":"WebSite","name":"Lemmata","url":"https://lemmata.app/"},"sameAs":["https://doi.org/10.5281/zenodo.19391729"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"mainEntityOfPage":"https://lemmata.app/lda/"}
 </script>
 <link rel="stylesheet" href="/assets/accessibility.css?v=20261113d">
 <link rel="stylesheet" href="/assets/site.css?v=20261119a">
@@ -297,9 +297,9 @@ footer a{color:var(--mint);text-decoration:none}
 
       
       <div class="blk b1"><div class="inner">
-        <p class="eyebrow">Lemmata · LDA Topic Modeling · v0.3.0</p>
+        <p class="eyebrow">Lemmata · LDA Topic Modeling · v0.3.1</p>
         <h1 class="h-mega">A corpus, read by the words it&nbsp;<em class="xr">repeats.</em></h1>
-        <p class="lede" style="margin:24px 0 6px">Topic modeling (LDA) groups the words that recur together across a body of text. Lemmata keeps every choice and limit in view, so the topics you read are the topics you can defend.</p>
+        <p class="lede" style="margin:24px 0 6px">Topic modeling (LDA) groups the words that recur together across a body of text. Lemmata shows the settings and the preprocessing behind each result and records the settings, so you can report and examine the choices behind the topics you read.</p>
         <p class="ctas"><a class="btn" href="https://lda.lemmata.app/" data-launch>Launch Lemmata <span aria-hidden="true">↗</span></a><a class="ghost" href="#methods">Read the method note</a><a class="ghost" href="#summary">Skip to the summary</a></p>
         <p class="status" style="margin-top:20px">Open source</p>
       </div></div>
@@ -333,9 +333,9 @@ footer a{color:var(--mint);text-decoration:none}
 <div class="stacked">
   <section class="sact" aria-label="A corpus, read by the words it repeats">
     <div class="art" aria-hidden="true"><img src="/lda/assets/keyvis-lda.jpg" alt="" loading="lazy" style="object-position:50% 45%"></div>
-    <p class="eyebrow">Lemmata · LDA Topic Modeling · v0.3.0</p>
+    <p class="eyebrow">Lemmata · LDA Topic Modeling · v0.3.1</p>
     <h1 class="h-mega">A corpus, read by the words it <em class="xr">repeats.</em></h1>
-    <p class="lede">Topic modeling (LDA) groups the words that recur together across a body of text. Lemmata keeps every choice and limit in view, so the topics you read are the topics you can defend.</p>
+    <p class="lede">Topic modeling (LDA) groups the words that recur together across a body of text. Lemmata shows the settings and the preprocessing behind each result and records the settings, so you can report and examine the choices behind the topics you read.</p>
     <p class="ctas"><a class="btn" href="https://lda.lemmata.app/" data-launch>Launch Lemmata ↗</a><a class="ghost" href="#methods">Method note</a></p>
     <p class="status" style="margin-top:18px">Open source</p>
   </section>
@@ -352,7 +352,7 @@ footer a{color:var(--mint);text-decoration:none}
     <h2>The method, in plain terms</h2>
     <details open><summary>What LDA does</summary><div class="dbody"><p>Latent Dirichlet Allocation treats each document as a mixture of topics and each topic as a distribution over words. It surfaces sets of words that recur together; it does not read meaning, and it does not know which grouping matters for your question.</p></div></details>
     <details><summary>Choosing the number of topics</summary><div class="dbody"><p>The number of topics is a parameter you set. There is no single correct value; different counts foreground different structure. Compare several, inspect the words, and report the setting you used, along with the random seed and preprocessing.</p></div></details>
-    <details><summary>What stays visible</summary><div class="dbody"><p>Lemmata shows a token-level preprocessing table (tokens kept, removed, lemmatized), reports coherence as a signal rather than a verdict, and fixes the random seed for reproducibility. Results describe the documented corpus under the chosen settings, not language in general.</p></div></details>
+    <details><summary>What stays visible</summary><div class="dbody"><p>Lemmata shows a token-level preprocessing table (tokens kept, removed, lemmatized), reports coherence as a signal rather than a verdict, and fixes the random seed and records it in the environment report. Results describe the documented corpus under the chosen settings, not language in general.</p></div></details>
   </section>
 
   <section class="paths" aria-label="What you can do">
@@ -370,20 +370,20 @@ footer a{color:var(--mint);text-decoration:none}
 <div aria-hidden="true" class="bar"><i></i><i></i><i></i><span class="url">lda.lemmata.app</span></div>
 <div class="shot"><img alt="The Lemmata interface: a corpus upload panel with a sidebar of sliders for language, chunk size, the option to split every file into parts, number of topics, words per topic, and a part-of-speech filter" loading="lazy" src="/lda/assets/product-lda.jpg" width="2000" height="1389"></div>
 </div>
-<p class="cap reveal">The actual instrument. <b>Settings, not scripts</b>: every parameter visible and recorded in the environment report.</p>
+<p class="cap reveal">The actual instrument. <b>Settings, not scripts</b>: the settings you choose are recorded in the environment report, and the priors the model used in metrics.json.</p>
 </section>
 <section aria-label="Features" class="band tint" id="features">
 <div class="inner">
 <h2 class="reveal">Built for researchers who work with texts, not terminals.</h2>
-<p class="sub reveal">Rigorous topic modeling for literary scholars, historians, and digital humanists, with the method kept in full view.</p>
+<p class="sub reveal">Topic modeling for literary scholars, historians, and digital humanists, with the method kept in view.</p>
 <div class="fgrid">
-<div class="feat reveal"><div class="ic">◧</div><b>No code required</b><p>Upload your corpus, choose your settings, and run LDA from your web browser with nothing to install. The analysis runs on the server that hosts the app. Rigorous analysis without writing a single line of code.</p></div>
+<div class="feat reveal"><div class="ic">◧</div><b>No code required</b><p>Upload your corpus, choose your settings, and run LDA from your web browser with nothing to install. The analysis runs on the server that hosts the app.</p></div>
 <div class="feat reveal"><div class="ic">◔</div><b>Transparent preprocessing</b><p>A token-level table shows which tokens were kept or removed and which lemma each one received. Preprocessing stays visible.</p></div>
-<div class="feat reveal"><div class="ic">✦</div><b>Five languages</b><p>Built-in support for English, Italian, French, German, and Spanish, with spaCy language models and per-language stopword lists. If your texts look more like another supported language than the one you chose, a warning appears above the results. Results have been checked against a published study for Italian only.</p></div>
-<div class="feat reveal"><div class="ic">◈</div><b>Deterministic</b><p>With the same data, settings, random seed (42 by default), package and language-model versions, and processor type, every run gives identical results, so a result you cite is a result you can reproduce. Your settings, the main package versions and the processor type are recorded in an environment report, which the PDF report and the ZIP archive also contain.</p></div>
+<div class="feat reveal"><div class="ic">✦</div><b>Five languages</b><p>Built-in support for English, Italian, French, German, and Spanish, with spaCy language models and per-language stopword lists. If your texts look more like another supported language than the one you chose, a warning appears above the results. Lemmata's results have been compared with a published study in Italian only (Cooper et al. 2021, on the Decameron).</p></div>
+<div class="feat reveal"><div class="ic">◈</div><b>Deterministic</b><p>The random seed (42 by default) is fixed, and the test suite checks that two runs with the same seed on the same machine give the same document-topic matrix. On other machines results can differ: in one check, the same analysis gave C_v 0.4757 on arm64, 0.4753 in an x86_64 container and 0.4875 on lda.lemmata.app (x86_64, November 2026). Your settings, the main package and language-model versions, the processor type and the instruction set tomotopy uses are recorded in an environment report, which the PDF report and the ZIP archive also contain, so runs can be compared.</p></div>
 <div class="feat reveal"><div class="ic">▤</div><b>Export your results</b><p>CSV tables, a PDF report, a ZIP archive with the tables, metrics and environment report, and the heatmap as PNG or SVG.</p></div>
 <div class="feat reveal"><div class="ic">◇</div><b>Coherence, in context</b><p>Coherence (C_v) is reported alongside the topics, framed as a signal to review qualitatively, never as a verdict.</p></div>
-<div class="feat reveal"><div class="ic">◍</div><b>Gibbs sampling by default</b><p>Gibbs sampling, the method of MALLET, is the default, with MALLET's main default settings. The faster variational method, the only one before v0.3.0, can still be chosen. Other changes in v0.3.0 also affect results, so to reproduce an earlier result exactly, use the release that produced it. Earlier releases are archived on Zenodo.</p></div>
+<div class="feat reveal"><div class="ic">◍</div><b>Gibbs sampling by default</b><p>Gibbs sampling, the method of MALLET, is the default; Lemmata runs it with tomotopy, starting from MALLET 2.0.8's default priors and number of iterations. Unlike MALLET's default, it re-estimates the document-topic prior during the run (details in the <a href="https://github.com/oguzkoran-max/lemmata/blob/main/CHANGELOG.md">changelog</a>). The faster variational method, the only one before v0.3.0, can still be chosen. Other changes in v0.3.0 also change results, so v0.3.0 can give a different result from an earlier release on the same texts. Earlier releases are archived on Zenodo.</p></div>
 <div class="feat reveal"><div class="ic">◎</div><b>Stability and topic counts</b><p>"Check topic stability" fits the same model 9 more times with the seeds that follow yours and shows, for each topic, in how many of the 10 runs (yours included) a topic sharing at least 5 of its top 9 words appears (Agrawal, Fu and Menzies 2018). "Compare numbers of topics" plots coherence (C_v) for 2 to 15 topics and leaves the choice to you.</p></div>
 </div>
 </div>
@@ -394,7 +394,7 @@ footer a{color:var(--mint);text-decoration:none}
 <p class="sub reveal">Defaults get you started fast. You can change the analysis settings in the interface, and your choices are recorded in the environment report.</p>
 <div class="steps">
 <div class="step reveal"><div class="n">STEP 1</div><b>Upload</b><p>Drag and drop your text files (TXT, PDF, DOCX, ODT, EPUB) or paste text directly. With several long files, each file is split into parts of about the chunk size by default. Untick "Split every file into parts" to keep one document per file. Your data is processed in session and not stored permanently. To try it first, use the three Svevo novels in the <a href="https://github.com/oguzkoran-max/lemmata/tree/main/examples">examples folder</a> of the source code (Italian, public domain).</p></div>
-<div class="step reveal"><div class="n">STEP 2</div><b>Configure</b><p>Choose the language, number of topics, chunk size, part-of-speech filters, and stopwords. Sensible defaults are ready the moment you land.</p></div>
+<div class="step reveal"><div class="n">STEP 2</div><b>Configure</b><p>Choose the language, number of topics, chunk size, part-of-speech filters, and stopwords. Defaults are ready the moment you land, and the help texts explain what the settings do.</p></div>
 <div class="step reveal"><div class="n">STEP 3</div><b>Analyse</b><p>Explore the interactive topic map, topic charts and heatmap, together with topic distributions and word clouds. Download the tables and records as one ZIP archive, and the report as a PDF.</p></div>
 </div>
 </div>
@@ -406,6 +406,7 @@ footer a{color:var(--mint);text-decoration:none}
 <section aria-label="Citation" class="cite" id="cite">
 <p class="lab reveal">Cite Lemmata</p>
 <h2 class="reveal">Using Lemmata in your research?</h2>
+<p class="doi reveal" style="margin:0 0 8px">All versions (the DOI resolves to the latest)</p>
 <pre class="reveal" tabindex="0"><span class="k">@software</span>{koran_lemmata_2026,
   author = {Koran, Oğuz and Yücesan, Barış and Cangır, Hakan},
   title  = {Lemmata: A Multilingual LDA Topic Modeling Platform for Digital Humanities},
@@ -413,7 +414,16 @@ footer a{color:var(--mint);text-decoration:none}
   doi    = {10.5281/zenodo.19391729},
   url    = {https://lda.lemmata.app}
 }</pre>
-<p class="doi reveal">DOI · <a href="https://doi.org/10.5281/zenodo.19391729">10.5281/zenodo.19391729</a> · <a href="https://github.com/oguzkoran-max/lemmata">Source code</a></p>
+<p class="doi reveal" style="margin:22px 0 8px">Version 0.3.0</p>
+<pre class="reveal" tabindex="0"><span class="k">@software</span>{koran_lemmata_2026_v030,
+  author  = {Koran, Oğuz and Yücesan, Barış and Cangır, Hakan},
+  title   = {Lemmata: A Multilingual LDA Topic Modeling Platform for Digital Humanities},
+  version = {0.3.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.24442948},
+  url     = {https://lda.lemmata.app}
+}</pre>
+<p class="doi reveal">DOI · all versions <a href="https://doi.org/10.5281/zenodo.19391729">10.5281/zenodo.19391729</a> · version 0.3.0 <a href="https://doi.org/10.5281/zenodo.24442948">10.5281/zenodo.24442948</a> · <a href="https://github.com/oguzkoran-max/lemmata">Source code</a></p>
 <p class="authors reveal">Authors · <span class="who"><a class="prof" href="https://avesis.ankara.edu.tr/Oguz.Koran" rel="noopener" target="_blank">Oğuz Koran</a> <a aria-label="Oğuz Koran ORCID iD" class="orcid" href="https://orcid.org/0000-0001-7954-9597">iD</a></span> · <span class="who"><a class="prof" href="https://avesis.ankara.edu.tr/byucesan" rel="noopener" target="_blank">Barış Yücesan</a> <a aria-label="Barış Yücesan ORCID iD" class="orcid" href="https://orcid.org/0000-0002-1776-9815">iD</a></span> · <span class="who"><a class="prof" href="https://avesis.ankara.edu.tr/hcangir" rel="noopener" target="_blank">Hakan Cangır</a> <a aria-label="Hakan Cangır ORCID iD" class="orcid" href="https://orcid.org/0000-0003-2589-2466">iD</a></span></p>
 </section>
 </div>

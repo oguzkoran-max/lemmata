@@ -26,6 +26,7 @@ from lemmata.config import (
     CHUNK_SIZE_MAX,
     CHUNK_SIZE_MIN,
     COLOR_PRIMARY,
+    CONCEPT_DOI,
     DEFAULT_POS_TAGS,
     GIBBS_ITERATIONS,
     GIBBS_ITERATIONS_MAX,
@@ -49,6 +50,7 @@ from lemmata.config import (
     STABILITY_RUNS,
     STABILITY_TOP_WORDS,
     SUPPORTED_LANGUAGES,
+    VERSION_DOIS,
     WORDS_PER_TOPIC_DEFAULT,
     WORDS_PER_TOPIC_MAX,
     WORDS_PER_TOPIC_MIN,
@@ -206,6 +208,58 @@ _init_state()
 # ═══════════════════════════════════════════════════════════════════════════════
 
 
+def citation_texts(
+    version: str,
+    concept_doi: str = CONCEPT_DOI,
+    version_dois: dict[str, dict[str, str | int]] = VERSION_DOIS,
+) -> list[tuple[str, str, str]]:
+    """Return the citations shown in "How to cite" as (label, APA, BibTeX).
+
+    The all-versions citation, with the concept DOI and no version number
+    (P055), is always given. A citation of *version* follows only when
+    *version_dois* lists it, with that version's DOI and year, so a version
+    never shows another version's DOI (authors' decision, 9 Dec 2026, P069).
+    """
+    authors_apa = "Koran, O., Yücesan, B., & Cangır, H."
+    title = (
+        "Lemmata: A Multilingual LDA Topic Modeling Platform for "
+        "Digital Humanities"
+    )
+    bib_authors_title = (
+        "  author={Koran, O{\\u{g}}uz and Y{\\\"u}cesan, "
+        "Bar{\\i}{\\c{s}} and Cang{\\i}r, Hakan},\n"
+        f"  title={{{title}}},\n"
+    )
+    citations = [(
+        "**All versions** (the DOI resolves to the latest)",
+        f"{authors_apa} (2026). {title} [Computer software]. "
+        f"https://doi.org/{concept_doi}",
+        "@software{koran_lemmata_2026,\n"
+        f"{bib_authors_title}"
+        "  year={2026},\n"
+        f"  doi={{{concept_doi}}},\n"
+        "  url={https://lda.lemmata.app}\n"
+        "}",
+    )]
+    listed = version_dois.get(version)
+    if listed:
+        doi, year = listed["doi"], listed["year"]
+        bib_key = f"koran_lemmata_{year}_v" + version.replace(".", "")
+        citations.append((
+            f"**Version {version}**",
+            f"{authors_apa} ({year}). {title} (Version {version}) "
+            f"[Computer software]. https://doi.org/{doi}",
+            f"@software{{{bib_key},\n"
+            f"{bib_authors_title}"
+            f"  version={{{version}}},\n"
+            f"  year={{{year}}},\n"
+            f"  doi={{{doi}}},\n"
+            "  url={https://lda.lemmata.app}\n"
+            "}",
+        ))
+    return citations
+
+
 def _render_sidebar() -> dict[str, Any]:
     """Build the sidebar and return the current parameter dict."""
     with st.sidebar:
@@ -360,22 +414,30 @@ def _render_sidebar() -> dict[str, Any]:
                 options=list(LDA_METHODS.keys()),
                 index=list(LDA_METHODS.keys()).index(LDA_METHOD_DEFAULT),
                 format_func=lambda m: LDA_METHODS[m],
-                help="Gibbs sampling is the method of MALLET, the standard "
-                     "tool in the field; its defaults follow MALLET. "
+                help="Gibbs sampling is the method of MALLET, run here with "
+                     "tomotopy. It starts from MALLET 2.0.8's default priors "
+                     "(alpha sum 5, beta 0.01) and runs 1,000 iterations by "
+                     "default; unlike MALLET's default, it re-estimates the "
+                     "document-topic prior every 10 iterations after the "
+                     "first 200, and beta stays fixed. "
                      "Variational Bayes is faster and was Lemmata's only "
                      "method before v0.3.0. Other changes in v0.3.0 "
                      "(vocabulary pruning, for example) also change results, "
-                     "so to reproduce an earlier result exactly, use the "
-                     "release that produced it (archived on Zenodo).",
+                     "so v0.3.0 can give a different result from an earlier "
+                     "release on the same texts; earlier releases are "
+                     "archived on Zenodo.",
             )
             seed = st.number_input(
                 "Random seed",
                 value=RANDOM_SEED,
                 min_value=0,
                 step=1,
-                help="Fixes the random starting point, so the same texts and "
-                     "settings give the same result on the same type of "
-                     "processor; record it with your "
+                help="Fixes the random starting point. The test suite checks "
+                     "that the same texts, settings and seed give the same "
+                     "document-topic matrix on one machine; on another "
+                     "processor type or with other package versions the "
+                     "result can differ, and the environment report records "
+                     "both. Record the seed with your "
                      "results (Sandve et al. 2013). Another seed can give "
                      "somewhat different topics (Giménez Celano and Gillings "
                      "2026); use 'Check topic stability' to see how much your "
@@ -392,7 +454,10 @@ def _render_sidebar() -> dict[str, Any]:
                     help="Number of Gibbs sampling iterations (MALLET "
                          "default: 1000). Increase if the results report "
                          "that the model was still changing noticeably "
-                         "in the second half of the run.",
+                         "in the second half of the run. The document-topic "
+                         "prior is re-estimated only after the first 200 "
+                         "iterations, so with 100 iterations it keeps its "
+                         "starting value.",
                 )
             else:
                 max_iter = st.number_input(
@@ -480,6 +545,7 @@ def _render_sidebar() -> dict[str, Any]:
                 "modeling platform for humanities researchers.\n\n"
                 "Built with spaCy, tomotopy, scikit-learn, Gensim, and Streamlit.\n\n"
                 "**Authors:** Oğuz Koran, Barış Yücesan, Hakan Cangır\n\n"
+                "**Contact:** koran@ankara.edu.tr\n\n"
                 "[Source code](https://github.com/oguzkoran-max/lemmata)"
             )
             st.caption(
@@ -491,28 +557,17 @@ def _render_sidebar() -> dict[str, Any]:
         # ── How to cite (decision 24) ────────────────────────────────────
         with st.expander("How to cite"):
             # Cites the software (as README and CITATION.cff do); no article
-            # on Lemmata has been published yet. Concept DOI: it resolves to
-            # the latest version (authors' decision, 20 Nov 2026, P055).
-            st.code(
-                "Koran, O., Yücesan, B., & Cangır, H. (2026). "
-                "Lemmata: A Multilingual LDA Topic Modeling Platform for "
-                f"Digital Humanities (Version {APP_VERSION}) [Computer software]. "
-                "https://doi.org/10.5281/zenodo.19391729",
-                language=None,
-            )
-            st.code(
-                "@software{koran_lemmata_2026,\n"
-                "  author={Koran, O{\\u{g}}uz and Y{\\\"u}cesan, "
-                "Bar{\\i}{\\c{s}} and Cang{\\i}r, Hakan},\n"
-                "  title={Lemmata: A Multilingual LDA Topic Modeling "
-                "Platform for Digital Humanities},\n"
-                f"  version={{{APP_VERSION}}},\n"
-                "  year={2026},\n"
-                "  doi={10.5281/zenodo.19391729},\n"
-                "  url={https://lda.lemmata.app}\n"
-                "}",
-                language="bibtex",
-            )
+            # on Lemmata has been published yet. Texts: citation_texts().
+            citations = citation_texts(APP_VERSION)
+            for label, apa, bibtex in citations:
+                st.markdown(label)
+                st.code(apa, language=None)
+                st.code(bibtex, language="bibtex")
+            if len(citations) == 1:
+                st.caption(
+                    f"Lemmata {APP_VERSION} has no version DOI listed here "
+                    "yet. The DOI above covers all versions."
+                )
 
         # ── Feedback (decision 60) ───────────────────────────────────────
         st.markdown(
@@ -657,13 +712,14 @@ def _render_welcome() -> None:
     with st.expander("What is topic modeling?"):
         st.markdown(
             "Topic modeling is an unsupervised machine learning method "
-            "that discovers abstract 'topics' in a collection of texts. "
-            "Each topic is a cluster of words that frequently co-occur. "
-            "LDA (Latent Dirichlet Allocation) assumes each document is "
-            "a mixture of topics, and each topic is a mixture of words.\n\n"
-            "**Example:** In a literary corpus, LDA might find topics like "
-            "'nature/landscape', 'family/relationships', and "
-            "'war/conflict' — each represented by its most probable words."
+            "that groups words that tend to occur together in a "
+            "collection of texts. LDA (Latent Dirichlet Allocation) treats "
+            "each document as a mixture of topics and each topic as a "
+            "distribution over words. A topic is not a theme: naming it "
+            "is your interpretation.\n\n"
+            "**Example:** In a literary corpus, LDA might give a topic "
+            "whose most probable words are *sea*, *moon* and *night*; "
+            "reading it as 'landscape' is your interpretation."
         )
 
     with st.expander("Sample data"):

@@ -68,5 +68,6 @@
 | P066 | Contact address and interface-language note on the tool pages | 23 Nov 2026 | not run (HTML only) |
 | P067 | Privacy sentence on the Delta pages | 23 Nov 2026 | not run (HTML only) |
 | P068 | Repository wording on how Lemmata was built | 23 Nov 2026 | not run (docs only) |
+| P069 | Site and documentation corrections; v0.3.1 prepared | 9 Dec 2026 | 227 |
 
 P043 and P044 (4 July 2026) have commits but no prompt log files.

@@ -18,7 +18,7 @@
 
 Lemmata is a browser-based tool that lets humanities researchers perform LDA (Latent Dirichlet Allocation) topic modeling on literary and historical texts — without writing a single line of code.
 
-Upload your texts, choose your language, adjust parameters, and download reproducible results. You use it in a web browser with nothing to install; the analysis itself runs on the server that hosts the app (lda.lemmata.app, or your own computer if you run it locally).
+Upload your texts, choose your language, adjust parameters, and download your results with a record of the settings and environment that produced them. You use it in a web browser with nothing to install; the analysis itself runs on the server that hosts the app (lda.lemmata.app, or your own computer if you run it locally).
 
 **Supported languages:** Italian, English, German, French, Spanish
 
@@ -50,7 +50,7 @@ No installation required. Open the platform in your browser:
 | **Interactive charts** | Altair-based interactive visualizations with hover details |
 | **Topic Map** | pyLDAvis visualization with graceful fallback |
 | **Preprocessing trace** | Token-level table with each token's lemma, part of speech, and whether it was kept or removed |
-| **Deterministic results** | A fixed seed (default 42) gives identical results on repeated runs with either inference method |
+| **Deterministic results** | A fixed seed (default 42) with either inference method; the test suite checks that repeated runs on one machine give the same document-topic matrix |
 | **Topic stability check** | Fits the model 9 more times with the seeds that follow yours and shows in how many of the 10 runs each topic recurs (measure of Agrawal, Fu and Menzies 2018) |
 | **PDF report** | Auto-generated analysis report suitable for course assignments or publications |
 | **ZIP export** | Tables (CSV), metrics and results (JSON) and the environment report in one download; the PDF report and the heatmap (PNG, SVG) download separately |
@@ -118,11 +118,11 @@ lemmata/
 ├── prompts/                # Development prompt logs
 ├── requirements.txt        # Dependencies (spaCy language models pinned to 3.8.0)
 ├── pyproject.toml          # Package metadata (Python 3.11+)
-└── ARCHITECTURE.md         # 200 design decisions
+└── ARCHITECTURE.md         # 200 planning decisions (March 2026); later changes in CHANGELOG.md
 ```
 
 **Design decisions:**
-- Two inference methods: Gibbs sampling (tomotopy), the default since v0.3.0, with MALLET's default settings; variational Bayes (scikit-learn), the only method before v0.3.0, still available. Other v0.3.0 changes also affect results; to reproduce an earlier result exactly, use the release that produced it (archived on Zenodo).
+- Two inference methods: Gibbs sampling (tomotopy), the default since v0.3.0, starting from MALLET 2.0.8's default priors (alpha sum 5, beta 0.01) and 1,000 iterations and, unlike MALLET's default, re-estimating the document-topic prior every 10 iterations after the first 200 (beta stays fixed); variational Bayes (scikit-learn), the only method before v0.3.0, still available. Other v0.3.0 changes also change results, so v0.3.0 can give a different result from an earlier release on the same texts; earlier releases are archived on Zenodo.
 - Gensim CoherenceModel used independently for C_v evaluation.
 - The use of spaCy and the default part-of-speech filter (NOUN, PROPN, ADJ) follow the advice of a corpus linguist (Doç. Dr. Hakan Cangır), given before development. The choice of small (sm) spaCy models was proposed by the language model during planning.
 
@@ -130,16 +130,16 @@ lemmata/
 
 ## Reproducibility
 
-- **Fixed random state:** seed 42 by default, editable in Advanced settings. Gibbs sampling runs on one worker so that the seed fixes the result.
+- **Fixed random state:** seed 42 by default, editable in Advanced settings. Gibbs sampling runs on one worker, the setting under which the tests check repeated runs.
 - **Batch learning (variational method):** learning_method='batch' eliminates document-order effects.
 - **Environment report:** Every analysis exports Python version, package versions, processor type, and all parameters.
-- **Same data, parameters, seed, package versions and processor type give the same result;** the test suite checks this.
+- **Tested:** the test suite checks that the same data, parameters and seed give the same document-topic matrix on repeated runs on one machine. On another machine the result can differ: in one check (P062), the same analysis gave C_v 0.4757 on arm64, 0.4753 in an x86_64 container and 0.4875 on the x86_64 server of lda.lemmata.app.
 
 ---
 
 ## How it was built
 
-Lemmata was developed by a researcher without programming expertise. Decisions were planned in a conversation with Claude (Opus 4.6) and the code was written by [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (Anthropic) from prompts drafted there (27 March – 3 April 2026).
+Lemmata was developed by a researcher without programming expertise. In the first period (27 March – 3 April 2026, P001–P041), decisions were planned in a conversation with Claude (Opus 4.6) and the code was written by [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (Anthropic) from English prompts drafted there. The changes for v0.3.0 (November 2026, P045 onwards) did not start from single English prompts: they were discussed with the first author in Turkish-language Claude Code sessions, and the prompt logs record the model used, the decisions and who took them. P043 and P044 (July 2026) have commits but no logs.
 
 What is documented, and its limits:
 
@@ -155,12 +155,27 @@ An article on the development process is in preparation.
 
 ## Citation
 
+**All versions** (the DOI resolves to the latest):
+
 ```bibtex
 @software{koran_lemmata_2026,
   author       = {Koran, Oğuz and Yücesan, Barış and Cangır, Hakan},
   title        = {Lemmata: A Multilingual LDA Topic Modeling Platform for Digital Humanities},
   year         = {2026},
   doi          = {10.5281/zenodo.19391729},
+  url          = {https://lda.lemmata.app}
+}
+```
+
+**Version 0.3.0:**
+
+```bibtex
+@software{koran_lemmata_2026_v030,
+  author       = {Koran, Oğuz and Yücesan, Barış and Cangır, Hakan},
+  title        = {Lemmata: A Multilingual LDA Topic Modeling Platform for Digital Humanities},
+  version      = {0.3.0},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24442948},
   url          = {https://lda.lemmata.app}
 }
 ```

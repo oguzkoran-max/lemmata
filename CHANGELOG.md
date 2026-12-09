@@ -5,6 +5,69 @@ All notable changes to Lemmata will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1] — Unreleased
+
+Documentation, website and interface text only (P069). Preprocessing,
+modelling and every other part of the code that produces results are
+unchanged from 0.3.0.
+
+### Changed
+- The reproducibility wording (README, CITATION.cff, the website and the
+  seed's help text) says only what the test suite checks: two runs with
+  the same seed on the same machine give the same document-topic matrix.
+  On other machines results can differ: the same analysis gave C_v 0.4757
+  on arm64, 0.4753 in an x86_64 container and 0.4875 on the x86_64 server
+  of lda.lemmata.app (P062). This replaces the 0.3.0 statement (P063) that
+  the same data, settings, seed, package versions and processor type give
+  the same results, which the tests do not check across machines.
+- Gibbs sampling is described in full in the README, CITATION.cff and the
+  "Inference method" help: it starts from MALLET 2.0.8's default priors
+  (alpha sum 5, beta 0.01) and 1,000 iterations and, unlike MALLET's
+  default, re-estimates the document-topic prior every 10 iterations after
+  the first 200; beta stays fixed. This replaces "MALLET's (main) default
+  settings" (P056). The "Iterations" help adds that with 100 iterations
+  the prior keeps its starting value. The website gives a shorter form.
+- Citation (README, website, "How to cite"): two labelled citations, all
+  versions (concept DOI 10.5281/zenodo.19391729, no version number) and
+  version 0.3.0 (10.5281/zenodo.24442948). "How to cite" gives a version
+  citation only for a version whose DOI and year are listed in `config.py`
+  (`VERSION_DOIS`). Lemmata's releases are archived by Zenodo's GitHub
+  integration, and a release has its version DOI only once Zenodo has
+  archived it, so 0.3.1 shows the all-versions citation and a note.
+  Before, the app labelled the concept DOI with its own version number.
+  CITATION.cff keeps the concept DOI and no longer gives a version number,
+  so GitHub's "Cite this repository" gives the all-versions citation.
+- "What is topic modeling?" no longer presents topics as themes the model
+  finds: naming a topic is the reader's interpretation, as the Topics tab
+  and the website already said.
+- "About" gives the contact address.
+- README: "How it was built" describes both development periods (P001–P041
+  and, from P045, the changes for v0.3.0); ARCHITECTURE.md is described as
+  the 200 planning decisions of March 2026, with later changes in this
+  changelog.
+- Website: the home page no longer calls the instruments "reproducible"
+  or speaks of the "limits" that shaped a result; the LDA page drops
+  "rigorous", "sensible defaults" and "every choice and limit in view",
+  says that the comparison with a published study (Cooper et al. 2021) was
+  made in Italian only, and says which records hold the settings and the
+  priors.
+
+### Corrections to the 0.3.0 entry
+The 0.3.0 entry is left as released. Three of its statements are
+corrected here:
+- "a validation study that reproduced Cooper et al. (2021, *Decameron*)":
+  the study compared results of Lemmata v0.2.0 and of MALLET on the
+  *Decameron* with the findings of Cooper et al. (2021) (P045).
+- "To reproduce an earlier result exactly, use the release that produced
+  it": using that release does not by itself give the same result on
+  another machine (see above). Earlier releases are archived on Zenodo.
+- "Method, iterations used and priors in the results caption,
+  `metrics.json` and the environment report": the results caption shows
+  the method, the iterations used and the seed; the priors are in
+  `metrics.json` and `analysis_results.json`; the environment report
+  records the settings, including the method, and the package versions,
+  not the priors.
+
 ## [0.3.0] — 2026-11-22
 
 Changes follow a validation study that reproduced Cooper et al. (2021,
