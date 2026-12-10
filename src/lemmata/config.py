@@ -24,6 +24,7 @@ CONCEPT_DOI: str = "10.5281/zenodo.19391729"
 # with the year of its Zenodo record (authors' decision, 9 Dec 2026, P069).
 VERSION_DOIS: dict[str, dict[str, str | int]] = {
     "0.3.0": {"doi": "10.5281/zenodo.24442948", "year": 2026},  # 2026-11-22
+    "0.3.1": {"doi": "10.5281/zenodo.25040410", "year": 2026},  # 2026-12-10
 }
 
 # ── Supported Languages ───────────────────────────────────────────────────────

@@ -5,6 +5,13 @@ All notable changes to Lemmata will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- "How to cite" gives the version citation of 0.3.1, with its Zenodo
+  version DOI 10.5281/zenodo.25040410, archived on 2026-12-10 (P070).
+  Until now the released 0.3.1 showed the all-versions citation only.
+
 ## [0.3.1] — 2026-12-10
 
 Documentation, website and interface text only (P069). Preprocessing,

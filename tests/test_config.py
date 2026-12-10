@@ -189,6 +189,17 @@ class TestCitation:
             "year": 2026,
         }
 
+    def test_version_doi_of_0_3_1(self):
+        # Zenodo record of v0.3.1, published 2026-12-10 (P070).
+        assert VERSION_DOIS["0.3.1"] == {
+            "doi": "10.5281/zenodo.25040410",
+            "year": 2026,
+        }
+
+    def test_running_version_has_its_doi(self):
+        # The released app shows a citation of its own version.
+        assert APP_VERSION in VERSION_DOIS
+
     def test_no_version_uses_the_concept_doi(self):
         assert CONCEPT_DOI not in [v["doi"] for v in VERSION_DOIS.values()]
 
@@ -276,12 +287,12 @@ class TestHowToCite:
         ]
 
     def test_unlisted_version_texts(self):
-        # 0.3.1 has no version DOI yet; none may be invented or borrowed.
+        # 0.3.2 has no version DOI yet; none may be invented or borrowed.
         # When its DOI is added to VERSION_DOIS, use the next unreleased
         # version here.
         from lemmata.app import citation_texts
 
-        assert citation_texts("0.3.1") == [
+        assert citation_texts("0.3.2") == [
             ("**All versions** (the DOI resolves to the latest)",
              ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX),
         ]
@@ -310,9 +321,9 @@ class TestHowToCite:
         assert captions == []
 
     def test_app_shows_unlisted_version(self, monkeypatch):
-        codes, captions = _render_how_to_cite(monkeypatch, "0.3.1")
+        codes, captions = _render_how_to_cite(monkeypatch, "0.3.2")
         assert codes == [ALL_VERSIONS_APA, ALL_VERSIONS_BIBTEX]
         assert captions == [
-            "Lemmata 0.3.1 has no version DOI listed here yet. "
+            "Lemmata 0.3.2 has no version DOI listed here yet. "
             "The DOI above covers all versions."
         ]
