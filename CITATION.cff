@@ -54,4 +54,4 @@ license: MIT
 # `doi` into one citation, and `doi` above is the concept DOI of all versions.
 # A version's own citation, with its version DOI, is given in README.md and
 # the app's "How to cite" once Zenodo has archived that release.
-# date-released: "YYYY-MM-DD"  # P069: set to the release date before tagging v0.3.1
+date-released: "2026-12-10"
